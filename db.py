@@ -22,16 +22,25 @@ print("Database connected successfully!")
 
 cursor = connection.cursor()
 
+# cursor.execute("""
+# CREATE TABLE IF NOT EXISTS employees (
+#     emp_id SERIAL PRIMARY KEY,
+#     emp_name VARCHAR(100) NOT NULL,
+#     age INT,
+#     email VARCHAR(100),
+#     department VARCHAR(100),
+#     salary FLOAT
+# )
+# """)
+
+# cursor.execute("alter table employees add column profile_pic varchar(200)")
+
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS employees (
-    emp_id SERIAL PRIMARY KEY,
-    emp_name VARCHAR(100) NOT NULL,
-    age INT,
-    email VARCHAR(100),
-    department VARCHAR(100),
-    salary FLOAT
-)
+ALTER TABLE employees
+ADD COLUMN IF NOT EXISTS profile_pic VARCHAR(200)
 """)
+
+connection.commit()
 
 connection.commit()
 
