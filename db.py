@@ -1,3 +1,4 @@
+
 import psycopg2
 import os
 from dotenv import load_dotenv
@@ -6,7 +7,6 @@ load_dotenv(override=True)
 
 print("USER:", os.getenv("DB_USER"))
 print("HOST:", os.getenv("DB_HOST"))
-# print("PASSWORD ",os.getenv("DB_PASSWORD"))
 print("PASSWORD LOADED:", bool(os.getenv("DB_PASSWORD")))
 
 connection = psycopg2.connect(
@@ -19,3 +19,20 @@ connection = psycopg2.connect(
 )
 
 print("Database connected successfully!")
+
+cursor = connection.cursor()
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS employees (
+    emp_id SERIAL PRIMARY KEY,
+    emp_name VARCHAR(100) NOT NULL,
+    age INT,
+    email VARCHAR(100),
+    department VARCHAR(100),
+    salary FLOAT
+)
+""")
+
+connection.commit()
+
+print("Employees table created successfully!")
